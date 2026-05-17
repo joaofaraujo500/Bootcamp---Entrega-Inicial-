@@ -2,6 +2,11 @@
 
 [![CI - Expense Manager](https://github.com/SEU_USUARIO/SEU_REPOSITORIO/actions/workflows/ci.yml/badge.svg)](https://github.com/SEU_USUARIO/SEU_REPOSITORIO/actions/workflows/ci.yml)
 
+## 🌐 Deploy e Execução na Nuvem (Link Público)
+[![Run on Replit](https://replit.com/badge/github/SEU_USUARIO/SEU_REPOSITORIO)](https://replit.com/github/SEU_USUARIO/SEU_REPOSITORIO)
+
+*(Clique no botão acima para abrir a aplicação e executá-la diretamente do seu navegador, sem precisar instalar nada!)*
+
 ## 📌 O Problema
 Muitas pessoas sofrem com o descontrole financeiro devido aos "gastos invisíveis" do dia a dia (o café, o lanche, o transporte por aplicativo). Esses pequenos valores, quando somados, podem desorganizar o orçamento mensal e causar estresse financeiro. 
 
@@ -14,6 +19,7 @@ O **Expense Manager** é uma aplicação de Interface de Linha de Comando (CLI) 
 - **Adicionar gasto:** Registra valor, categoria e descrição.
 - **Listar gastos:** Exibe todos os gastos cadastrados com seus IDs.
 - **Resumo por categoria:** Mostra o total gasto agrupado por categorias (ex: Alimentação, Transporte).
+- **Conversão de Moeda em Tempo Real:** Consome a *Frankfurter API* para converter o total dos seus gastos de BRL para USD e EUR.
 - **Remover gasto:** Exclui um registro específico pelo ID.
 
 ## 🛠️ Tecnologias e Boas Práticas
@@ -72,6 +78,11 @@ gastos summary
 gastos remove 1
 ```
 
+**Converter totais (API Pública):**
+```bash
+gastos convert
+```
+
 ## 🧪 Qualidade de Código (Testes e Linting)
 
 Para rodar as ferramentas de qualidade, primeiro instale as dependências de desenvolvimento:
@@ -90,5 +101,5 @@ ruff check .
 ```
 
 ---
-**Autor:** Seu Nome
+**Autor:** João Pedro Ferreira de Araújo
 **Versão:** 1.0.0

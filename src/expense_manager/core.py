@@ -2,6 +2,7 @@ import json
 import os
 from datetime import date
 from typing import List, Dict
+import requests
 
 from .models import Expense
 
@@ -62,3 +63,24 @@ class ExpenseManager:
         for exp in self.expenses:
             summary[exp.category] = summary.get(exp.category, 0.0) + exp.amount
         return summary
+
+    def get_converted_totals(self) -> Dict[str, float]:
+        total_brl = sum(exp.amount for exp in self.expenses)
+        if total_brl == 0:
+            return {"BRL": 0.0, "USD": 0.0, "EUR": 0.0}
+            
+        try:
+            response = requests.get("https://api.frankfurter.app/latest?from=BRL&to=USD,EUR", timeout=5)
+            response.raise_for_status()
+            rates = response.json().get("rates", {})
+            usd_rate = rates.get("USD", 0.0)
+            eur_rate = rates.get("EUR", 0.0)
+            
+            return {
+                "BRL": total_brl,
+                "USD": total_brl * usd_rate,
+                "EUR": total_brl * eur_rate
+            }
+        except Exception:
+            # Fallback in case of API failure
+            raise ConnectionError("Erro ao conectar na API de conversão de moedas.")

@@ -78,5 +78,27 @@ def summary():
         
     console.print(table)
 
+@app.command()
+def convert():
+    """Converte o total de gastos de BRL para USD e EUR em tempo real."""
+    console.print("[cyan]Buscando cotações atuais na Frankfurter API...[/cyan]")
+    try:
+        totals = manager.get_converted_totals()
+        if totals["BRL"] == 0:
+            console.print("[yellow]Nenhum gasto registrado para converter.[/yellow]")
+            return
+            
+        table = Table(title="Conversão do Total de Gastos")
+        table.add_column("Moeda", style="blue")
+        table.add_column("Total", justify="right", style="green")
+        
+        table.add_row("BRL (Real)", f"R$ {totals['BRL']:.2f}")
+        table.add_row("USD (Dólar)", f"$ {totals['USD']:.2f}")
+        table.add_row("EUR (Euro)", f"€ {totals['EUR']:.2f}")
+        
+        console.print(table)
+    except Exception as e:
+        console.print(f"[red]Erro:[/red] Não foi possível obter as cotações: {str(e)}")
+
 if __name__ == "__main__":
     app()
